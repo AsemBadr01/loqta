@@ -1,1 +1,37 @@
-# loqta
+# Loqta (لقطة)
+
+In Egypt a *loqta* is a great find you shouldn't miss. Loqta is a job search helper for AI assistants: an MCP server that plans a daily job search, reads postings, decides which jobs to apply to, surface or skip (and says why), and drafts applications. Your own AI does the browsing and talking, and nothing is sent or submitted without you.
+
+This repository holds only the thin client skill that tells your AI how to use the server. The server itself is private.
+
+## How it works
+
+- **Your AI** builds your profile with you, opens job sites, reads postings, and shows you everything before it is sent.
+- **The Loqta server** returns the search plan with ready links, structured job records, a decision with a reason for each job, a scam risk check, application drafts and form answers.
+- **The server never browses, sends or submits anything**, and never logs in anywhere for you.
+
+Any role works: 24 built-in role families, plus "other" for any field you describe.
+
+## Privacy
+
+- The server stores nothing. Your profile stays with your AI and is sent with each call.
+- The profile has no email or phone field. Drafts come back with placeholders that your AI fills in on your side.
+- Request bodies are never logged.
+
+## Use it
+
+1. Get a server address and an API key. Access is by invitation while Loqta is new.
+2. Add the server to your MCP client as a remote (Streamable HTTP) server, with the key in the `Authorization: Bearer <key>` header.
+3. Add the skill:
+   - **Claude:** upload the `skills/loqta` folder as a skill.
+   - **Other assistants:** paste the text of `skills/loqta/SKILL.md` into the assistant's instructions.
+4. Ask your AI to set up your job search. It will ask you what it needs.
+
+## Contact
+
+- Questions and general contact: [Assem Badr on LinkedIn](https://www.linkedin.com/in/assem-badr/)
+- Bugs and technical problems: [GitHub Issues](../../issues) on this repository
+
+## Licence
+
+The skill and this README are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) (see `LICENSE`). You may share them unchanged, with credit, for non-commercial use. The Loqta server is not open source: all rights reserved.

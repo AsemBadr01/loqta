@@ -1,0 +1,48 @@
+---
+name: loqta
+description: Run a daily job search with the Loqta MCP server. Use it when the user asks to find jobs, run their job search, check new postings, apply to jobs, or answer an application form. Loqta plans the search, reads and scores postings, and drafts applications; you browse, talk to the user and act in their own accounts.
+---
+
+# Loqta job search
+
+Loqta (لقطة, "a great find") is an MCP server. It plans the search, turns what you read into job records, decides what to do with each job, and drafts applications. It never browses, sends or submits anything. You do the browsing and talking, and every action in the user's accounts is yours, with the user's approval.
+
+## Before the first run
+
+1. Build the user's profile with them. Call `check_profile` with what you have; it returns what is missing and the exact questions to ask. Ask them, then call it again until it says the profile is ready.
+2. Keep the profile yourself (memory or a project file) and send it with every call that takes one. Keep its `version` field as the server returned it. The server stores nothing.
+3. Never put the user's email address or phone number in the profile. Drafts come back with placeholders such as `{{email}}` and `{{phone}}`; fill them in yourself, on the user's side.
+
+## Each run
+
+1. **Plan.** Call `build_search_plan` with the profile and the run mode. Follow its steps in order. For each source it gives the time window, the searches with ready links, what to read on each result, the pacing and when to stop. Run every search it lists; do not shorten the list.
+2. **Source tips.** Call `get_source_guide` the first time you use a source in a session, and again when a page looks wrong or blocked.
+3. **Read.** Open each result and read it in full, including "see more" text and the apply route. Pass the text to `extract_job_signals` (it takes no profile). Several roles in one post come back as several records.
+4. **Dedupe.** Call `dedupe_jobs` with the records and the fingerprints you saved from earlier runs. Save the new fingerprints it returns with the user's history.
+5. **Score.** Call `score_jobs` with the new records and the profile. Show each decision with its reason, the fit score, the missing skills, the scam risk and anything it says to check first. Never hide a job the server surfaced.
+6. **Apply.** For jobs marked apply:
+   - Call `draft_application` for the email, cover letter or message. Rewrite it in your own words if you like, but keep every fact as given and add no skills or experience the user did not state. Follow its `send_advice`.
+   - For forms, call `answer_form_field` one question at a time. When it says the user must answer, ask the user. Never accept a value the form filled in by itself.
+7. **Report.** Call `summarize_run` with the run's results and show the report to the user, including every source you could not read.
+
+## Safety rules
+
+- Never enter passwords, solve CAPTCHAs, or tick consent or terms boxes for the user. Stop at a CAPTCHA, a login wall or a site block, and tell the user.
+- Never submit a final application or send a message without showing it to the user first and getting a yes, unless the user's profile says they chose to send without review, and only where `send_advice` allows it. The user may approve several at once.
+- Do not pay, or ask the user to pay, any fee to apply. When `score_jobs` gives a high scam risk, say so plainly before anything else.
+- Go at the pace the plan gives. Do not hammer a site.
+
+## Privacy
+
+- In messaging apps (WhatsApp, Telegram and others), read only the channels and groups the user named. Never read private chats.
+- Send the server only what a tool asks for. Job text goes to `extract_job_signals` without the user's details.
+
+## Honesty in reports
+
+- Say exactly what you read and what you could not read, and why (blocked, login needed, page did not load).
+- Give the direct link for every job you mention.
+- Do not call a job a match, or an application sent, unless it is.
+
+## Connecting
+
+The server address and an API key come from whoever gave you access. Add the server to your MCP client as a remote (Streamable HTTP) server, with the key in the `Authorization: Bearer <key>` header. Never put the key in a tool argument or a chat message.
