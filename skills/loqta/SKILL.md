@@ -43,6 +43,21 @@ Loqta (لقطة, "a great find") is an MCP server. It plans the search, turns wh
 - Give the direct link for every job you mention.
 - Do not call a job a match, or an application sent, unless it is.
 
+## Reporting a problem
+
+When the user says a result looks wrong (a job skipped that should not be, a wrong reason, a bad draft or form answer, a search link that no longer works), or asks to report something:
+
+1. Prepare a report for them. Include:
+   - which tool and what it returned;
+   - what was expected, and why;
+   - the job text, form question or link involved;
+   - only the profile settings that matter, such as target roles, years and countries;
+   - the `server_version` from the run report, an error or `check_profile`;
+   - which assistant and app you are.
+2. Remove the user's name, email address, phone number and CV details, and any poster's personal details. Never include the API key. Reports are public.
+3. Show the report to the user. Once they agree, give them the link to open it: https://github.com/AsemBadr01/loqta/issues/new/choose, and say which form fits (wrong decision or score; draft or form answer; job site changed or blocked; idea). Users without a GitHub account can send it on LinkedIn instead (link in the README).
+4. Never open the issue or send the report yourself.
+
 ## Connecting
 
 The server address and an API key come from whoever gave you access. Add the server to your MCP client as a remote (Streamable HTTP) server, with the key in the `Authorization: Bearer <key>` header. Never put the key in a tool argument or a chat message.

@@ -1,0 +1,61 @@
+name: Wrong decision or score
+description: A job was marked apply, surface or skip when it should not have been, or its reason, years, location or skills were read wrong.
+title: "[decision] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Your AI can fill this in for you. Ask it to "prepare a Loqta problem report".
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [score_jobs, extract_job_signals, dedupe_jobs, not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What Loqta returned
+      description: The decision, reason, fit score and flags, or the record that was read wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: The job text
+      description: The posting as read (or a link to it), with any personal details of the poster removed.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Profile settings that matter here
+      description: Only the settings involved, for example target roles, years of experience, countries. No name or contact details.
+  - type: input
+    id: version
+    attributes:
+      label: Loqta server version
+      description: Shown in the run report, in error messages and in check_profile, for example 0.1.0.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: assistant
+    attributes:
+      label: Which AI assistant and app
+      placeholder: For example Claude desktop app
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: Issues here are public.
+      options:
+        - label: I removed names, email addresses, phone numbers, CV details and the API key.
+          required: true

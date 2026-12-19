@@ -1,0 +1,23 @@
+name: Idea
+description: Something Loqta should do, or a source, country or role it should cover.
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: Issues here are public.
+      options:
+        - label: I left out personal details and the API key.
+          required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and general contact
+    url: https://www.linkedin.com/in/assem-badr/
+    about: For questions that are not a problem report, message the maintainer on LinkedIn.

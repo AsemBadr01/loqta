@@ -30,7 +30,7 @@ Any role works: 24 built-in role families, plus "other" for any field you descri
 ## Contact
 
 - Questions and general contact: [Assem Badr on LinkedIn](https://www.linkedin.com/in/assem-badr/)
-- Bugs and technical problems: [GitHub Issues](../../issues) on this repository
+- Bugs, wrong results and ideas: [open an issue](https://github.com/AsemBadr01/loqta/issues/new/choose) and pick a form. Your AI can prepare the report: ask it to "prepare a Loqta problem report". It leaves out your personal details and the API key, and you check it before posting, because issues are public. Include the Loqta server version shown in your run report.
 
 ## Licence
 

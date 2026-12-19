@@ -1,0 +1,45 @@
+name: A job site changed or is blocked
+description: A search link no longer works, a page looks different from the source guide, or a site blocks the search.
+title: "[source] "
+labels: ["bug"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      placeholder: For example linkedin_jobs, glassdoor, wuzzuf
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What happened
+      description: The link that was opened (no personal links) and what the page showed instead.
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country searched
+      placeholder: For example EG
+  - type: input
+    id: version
+    attributes:
+      label: Loqta server version
+      description: Shown in the run report, in error messages and in check_profile, for example 0.1.0.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: assistant
+    attributes:
+      label: Which AI assistant and app
+      placeholder: For example Claude desktop app
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: Issues here are public.
+      options:
+        - label: I removed names, email addresses, phone numbers, CV details and the API key.
+          required: true

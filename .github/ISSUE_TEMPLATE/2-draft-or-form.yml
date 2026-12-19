@@ -1,0 +1,54 @@
+name: Problem with a draft or a form answer
+description: An application draft or a form answer was wrong, unclear or claimed something untrue.
+title: "[draft] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Your AI can fill this in for you. Ask it to "prepare a Loqta problem report".
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [draft_application, answer_form_field]
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What Loqta returned
+      description: The draft or the answer, with placeholders such as {{email}} left as they are.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What was wrong, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: The question or the kind of message
+      description: For a form, the question, field type and options. For a draft, the kind of message and the job title.
+  - type: input
+    id: version
+    attributes:
+      label: Loqta server version
+      description: Shown in the run report, in error messages and in check_profile, for example 0.1.0.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: assistant
+    attributes:
+      label: Which AI assistant and app
+      placeholder: For example Claude desktop app
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      description: Issues here are public.
+      options:
+        - label: I removed names, email addresses, phone numbers, CV details and the API key.
+          required: true
