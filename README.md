@@ -1,4 +1,4 @@
-# Loqta (لقطة)
+# Loqta (لُقطة)
 
 In Egypt a *loqta* is a great find you shouldn't miss. Loqta is a job search helper for AI assistants: an MCP server that plans a daily job search, reads postings, decides which jobs to apply to, surface or skip (and says why), and drafts applications. Your own AI does the browsing and talking, and nothing is sent or submitted without you.
 

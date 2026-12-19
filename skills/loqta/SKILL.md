@@ -5,7 +5,7 @@ description: Run a daily job search with the Loqta MCP server. Use it when the u
 
 # Loqta job search
 
-Loqta (لقطة, "a great find") is an MCP server. It plans the search, turns what you read into job records, decides what to do with each job, and drafts applications. It never browses, sends or submits anything. You do the browsing and talking, and every action in the user's accounts is yours, with the user's approval.
+Loqta (لُقطة, "a great find") is an MCP server. It plans the search, turns what you read into job records, decides what to do with each job, and drafts applications. It never browses, sends or submits anything. You do the browsing and talking, and every action in the user's accounts is yours, with the user's approval.
 
 ## Before the first run
 
