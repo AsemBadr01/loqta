@@ -22,7 +22,7 @@ The full note is in [PRIVACY.md](PRIVACY.md).
 
 ## Use it
 
-1. Get a server address and an API key. Access is by invitation while Loqta is new.
+1. Get an API key. Access is by invitation while Loqta is new. The server address is `https://api.loqta.workers.dev/mcp`.
 2. Add the server to your MCP client as a remote (Streamable HTTP) server, with the key in the `Authorization: Bearer <key>` header.
 3. Add the skill:
    - **Claude:** upload the `skills/loqta` folder as a skill.
