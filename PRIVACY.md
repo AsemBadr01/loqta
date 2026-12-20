@@ -1,12 +1,22 @@
 # Loqta privacy note
 
-Short version: the Loqta server keeps nothing about you. Your profile stays with your own AI.
+Short version: the Loqta server keeps nothing about your job search. Your profile stays with your own AI. If you get your key by signing in with GitHub, the server keeps your numeric GitHub account id next to a one-way hash of your key, and nothing else about you.
 
 ## What passes through the server
 
 - **Your job search profile**, sent by your AI with each call that needs it: target roles, skills, years of experience, countries, education, languages and similar settings. It is used to answer that one call and is not saved.
 - **Job text your AI read**, such as a job page or a post, sent to be turned into job records. It is not saved.
 - **Your API key**, in the request header, to check you have access.
+
+## Getting a key with GitHub
+
+- At `https://api.loqta.workers.dev/keys` you can sign in with GitHub to get your own key.
+- Loqta asks GitHub for **no permissions**. GitHub gives it your public account id and the date your account was made. Loqta uses the date only to turn away accounts younger than 30 days, then throws it away, and it revokes GitHub's access token straight away.
+- Loqta never reads or keeps your email address, name or GitHub username.
+- **What is kept**, in one row per GitHub account: your numeric GitHub account id, a one-way hash of your key, whether the key is active, and the date it was issued. The id can be matched to your public GitHub profile, so it counts as personal data.
+- **Why**: so each GitHub account has one key, signing in again can replace a lost key, and limits apply per account.
+- **Deleting it**: on the same page, choose "Delete my key and my record" and sign in. The row is deleted and the key stops working at once. (If an account was banned for abuse, its row is kept so the ban stays.)
+- Keys given out by hand are not tied to any GitHub account.
 
 ## What the server never receives
 
@@ -19,10 +29,12 @@ Short version: the Loqta server keeps nothing about you. Your profile stays with
 - **No request logs.** Logging is off; if it is ever turned on to follow errors, only the type of error is recorded, never what you sent.
 - **A daily request count per key**: today's date and a number, stored under a short code made from your key's hash. It enforces the daily limit, and it cannot be turned back into your key.
 - Only hashes of API keys, never the keys themselves.
+- **For keys from GitHub sign-in**: the row described above (GitHub account id, key hash, status, issue date). Daily counts for these keys are kept under a short code made from the account id.
 
 ## Others involved
 
-- **Cloudflare** runs the server and sees visitors' IP addresses as part of running it, under its own privacy policy.
+- **Cloudflare** runs the server and sees visitors' IP addresses as part of running it, under its own privacy policy. To slow down abuse, the sign-in pages count attempts per IP address for a minute; Loqta never stores the address.
+- **GitHub** handles the sign-in under its own privacy policy. You can remove Loqta from your authorized apps in GitHub's settings at any time.
 - **Your AI assistant** (for example Claude) keeps your profile and history, under that assistant's own privacy terms.
 - **GitHub issues are public.** If you report a problem, leave out personal details; the skill tells your AI to remove them before you post.
 

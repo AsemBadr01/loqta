@@ -60,4 +60,4 @@ When the user says a result looks wrong (a job skipped that should not be, a wro
 
 ## Connecting
 
-The server address and an API key come from whoever gave you access. Add the server to your MCP client as a remote (Streamable HTTP) server, with the key in the `Authorization: Bearer <key>` header. Never put the key in a tool argument or a chat message.
+The user gets their own API key by signing in with GitHub at https://api.loqta.workers.dev/keys (or from whoever gave them access). The server address is https://api.loqta.workers.dev/mcp. Add the server to your MCP client as a remote (Streamable HTTP) server, with the key in the `Authorization: Bearer <key>` header. Never put the key in a tool argument or a chat message.

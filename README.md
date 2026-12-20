@@ -14,7 +14,8 @@ Any role works: 24 built-in role families, plus "other" for any field you descri
 
 ## Privacy
 
-- The server stores nothing. Your profile stays with your AI and is sent with each call.
+- The server stores nothing about your job search. Your profile stays with your AI and is sent with each call.
+- If you get a key by signing in with GitHub, the server keeps only your numeric GitHub account id and a hash of your key (never your email, name or username). You can delete both yourself.
 - The profile has no email or phone field. Drafts come back with placeholders that your AI fills in on your side.
 - Request bodies are never logged.
 
@@ -22,7 +23,7 @@ The full note is in [PRIVACY.md](PRIVACY.md).
 
 ## Use it
 
-1. Get an API key. Access is by invitation while Loqta is new. The server address is `https://api.loqta.workers.dev/mcp`.
+1. Get an API key: sign in with GitHub at https://api.loqta.workers.dev/keys. The key is shown once; signing in again replaces a lost one. The server address is `https://api.loqta.workers.dev/mcp`.
 2. Add the server to your MCP client as a remote (Streamable HTTP) server, with the key in the `Authorization: Bearer <key>` header.
 3. Add the skill:
    - **Claude:** upload the `skills/loqta` folder as a skill.
