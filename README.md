@@ -15,7 +15,7 @@ Any role works: 24 built-in role families, plus "other" for any field you descri
 ## Privacy
 
 - The server stores nothing about your job search. Your profile stays with your AI and is sent with each call.
-- If you get a key by signing in with GitHub, the server keeps only your numeric GitHub account id and a hash of your key (never your email, name or username). You can delete both yourself.
+- If you sign in with GitHub (for a key or to connect an app), the server keeps only your numeric GitHub account id and hashes of your key and app tokens (never your email, name or username). You can delete all of it yourself.
 - The profile has no email or phone field. Drafts come back with placeholders that your AI fills in on your side.
 - Request bodies are never logged.
 
@@ -23,12 +23,25 @@ The full note is in [PRIVACY.md](PRIVACY.md).
 
 ## Use it
 
-1. Get an API key: sign in with GitHub at https://api.loqta.workers.dev/keys. The key is shown once; signing in again replaces a lost one. The server address is `https://api.loqta.workers.dev/mcp`.
-2. Add the server to your MCP client as a remote (Streamable HTTP) server, with the key in the `Authorization: Bearer <key>` header.
-3. Add the skill:
+The server address is **`https://api.loqta.workers.dev/mcp`**.
+
+1. **Connect your AI app.** In most apps you paste the address, sign in with GitHub and press Allow. There's no key to copy.
+
+   | App | Where |
+   |---|---|
+   | Claude (web, desktop, mobile) | Settings → Connectors → Add custom connector → paste the address |
+   | ChatGPT (Plus, Pro, Business, Enterprise, Edu) | Turn on developer mode, then add a connector with the address and OAuth |
+   | Claude Code | `claude mcp add --transport http loqta https://api.loqta.workers.dev/mcp`, then `/mcp` to sign in |
+   | Cursor, VS Code (Copilot), Windsurf, Zed, Cline, Gemini CLI, Codex, LM Studio, Goose | Add a remote (HTTP) MCP server with the address; the app opens the sign-in |
+   | Gemini app, Le Chat, Perplexity, Grok | Add a custom connector or app by URL, where your plan allows it |
+   | Apps without sign-in (JetBrains, Continue, scripts) | Get a key at https://api.loqta.workers.dev/keys and send it as `Authorization: Bearer <key>` |
+   | Apps that only run local servers | `npx mcp-remote https://api.loqta.workers.dev/mcp` |
+
+   Each GitHub account gets one budget of requests a day, shared by its key and its connected apps. Lost a key? Sign in again at the keys page to replace it.
+2. **Add the skill:**
    - **Claude:** upload the `skills/loqta` folder as a skill.
    - **Other assistants:** paste the text of `skills/loqta/SKILL.md` into the assistant's instructions.
-4. Ask your AI to set up your job search. It will ask you what it needs.
+3. **Ask your AI to set up your job search.** It will ask you what it needs.
 
 ## Contact
 

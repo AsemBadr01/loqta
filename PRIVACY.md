@@ -18,6 +18,12 @@ Short version: the Loqta server keeps nothing about your job search. Your profil
 - **Deleting it**: on the same page, choose "Delete my key and my record" and sign in. The row is deleted and the key stops working at once. (If an account was banned for abuse, its row is kept so the ban stays.)
 - Keys given out by hand are not tied to any GitHub account.
 
+## Connecting an AI app by signing in
+
+- Apps such as Claude, ChatGPT or Cursor can connect by sending you through the same GitHub sign-in, then a Loqta page that names the app and asks you to allow it.
+- **What is kept**, per app you connect: one-way hashes of the app's access and refresh tokens and when they expire, under your numeric GitHub account id. A one-time code is kept for five minutes while the app collects its tokens. The app's name and address are not stored.
+- "Delete my key and my record" on the keys page also disconnects every app.
+
 ## What the server never receives
 
 - Your email address or phone number. The profile has no field for them. Drafts come back with placeholders such as `{{email}}`, and your AI fills them in on your side.
@@ -29,7 +35,8 @@ Short version: the Loqta server keeps nothing about your job search. Your profil
 - **No request logs.** Logging is off; if it is ever turned on to follow errors, only the type of error is recorded, never what you sent.
 - **A daily request count per key**: today's date and a number, stored under a short code made from your key's hash. It enforces the daily limit, and it cannot be turned back into your key.
 - Only hashes of API keys, never the keys themselves.
-- **For keys from GitHub sign-in**: the row described above (GitHub account id, key hash, status, issue date). Daily counts for these keys are kept under a short code made from the account id.
+- **For keys from GitHub sign-in**: the row described above (GitHub account id, key hash, status, issue date). Daily counts for these keys, and for connected apps, are kept under a short code made from the account id.
+- **For connected apps**: token hashes and expiry dates, as described above.
 
 ## Others involved
 
