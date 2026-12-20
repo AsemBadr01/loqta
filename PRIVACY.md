@@ -24,6 +24,14 @@ Short version: the Loqta server keeps nothing about your job search. Your profil
 - **What is kept**, per app you connect: one-way hashes of the app's access and refresh tokens and when they expire, under your numeric GitHub account id. A one-time code is kept for five minutes while the app collects its tokens. The app's name and address are not stored.
 - "Delete my key and my record" on the keys page also disconnects every app.
 
+## Searching on the home page
+
+- **What you type** in the search box at https://api.loqta.workers.dev/ is sent to one AI model to be read (Cloudflare Workers AI, or Groq or OpenRouter as backups) and is not saved. What the model makes of it (job titles and a place, nothing about you) is cached for a week under a one-way code made from the words, so the same search is quick next time.
+- **Your country**, as Cloudflare sees it from your connection, is used only when your search names no place, and is not saved.
+- **Your own AI key**, if you choose to add one: it stays in your browser. With each search it passes through the server to the provider you picked and is never saved or logged. "Forget it" removes it from your browser.
+- **Searches per minute** are counted per IP address for a minute to slow down abuse; the address is never stored.
+- The results are links to the job sites themselves. Loqta does not copy or keep job posts.
+
 ## What the server never receives
 
 - Your email address or phone number. The profile has no field for them. Drafts come back with placeholders such as `{{email}}`, and your AI fills them in on your side.

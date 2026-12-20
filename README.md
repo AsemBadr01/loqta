@@ -23,6 +23,10 @@ The full note is in [PRIVACY.md](PRIVACY.md).
 
 ## Use it
 
+**Just search:** open https://api.loqta.workers.dev/, type a role and a place (for example "backend jobs in Cairo"), and open the ready searches. Free, no sign-in.
+
+**Connect your AI:**
+
 The server address is **`https://api.loqta.workers.dev/mcp`**.
 
 1. **Connect your AI app.** In most apps you paste the address, sign in with GitHub and press Allow. There's no key to copy.
