@@ -32,6 +32,10 @@ Short version: the Loqta server keeps nothing about your job search. Your profil
 - **Searches per minute** are counted per IP address for a minute to slow down abuse; the address is never stored.
 - The results are links to the job sites themselves. Loqta does not copy or keep job posts.
 
+## Page analytics
+
+The home page and the key pages may use Cloudflare Web Analytics to count visits and page load times. It sets no cookies and does not follow you across sites. Only the project owner sees the totals, in Cloudflare's dashboard. Calls from your AI app to the server are not part of it.
+
 ## What the server never receives
 
 - Your email address or phone number. The profile has no field for them. Drafts come back with placeholders such as `{{email}}`, and your AI fills them in on your side.
