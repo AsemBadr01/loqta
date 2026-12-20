@@ -18,6 +18,8 @@ Any role works: 24 built-in role families, plus "other" for any field you descri
 - The profile has no email or phone field. Drafts come back with placeholders that your AI fills in on your side.
 - Request bodies are never logged.
 
+The full note is in [PRIVACY.md](PRIVACY.md).
+
 ## Use it
 
 1. Get a server address and an API key. Access is by invitation while Loqta is new.
