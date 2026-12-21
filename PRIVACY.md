@@ -1,12 +1,40 @@
 # Loqta privacy note
 
-Short version: the Loqta server keeps nothing about you. Your profile stays with your own AI.
+Short version: the Loqta server keeps nothing about your job search. Your profile stays with your own AI. If you get your key by signing in with GitHub, the server keeps your numeric GitHub account id next to a one-way hash of your key, and nothing else about you.
 
 ## What passes through the server
 
 - **Your job search profile**, sent by your AI with each call that needs it: target roles, skills, years of experience, countries, education, languages and similar settings. It is used to answer that one call and is not saved.
 - **Job text your AI read**, such as a job page or a post, sent to be turned into job records. It is not saved.
 - **Your API key**, in the request header, to check you have access.
+
+## Getting a key with GitHub
+
+- At `https://api.loqta.workers.dev/keys` you can sign in with GitHub to get your own key.
+- Loqta asks GitHub for **no permissions**. GitHub gives it your public account id and the date your account was made. Loqta uses the date only to turn away accounts younger than 30 days, then throws it away, and it revokes GitHub's access token straight away.
+- Loqta never reads or keeps your email address, name or GitHub username.
+- **What is kept**, in one row per GitHub account: your numeric GitHub account id, a one-way hash of your key, whether the key is active, and the date it was issued. The id can be matched to your public GitHub profile, so it counts as personal data.
+- **Why**: so each GitHub account has one key, signing in again can replace a lost key, and limits apply per account.
+- **Deleting it**: on the same page, choose "Delete my key and my record" and sign in. The row is deleted and the key stops working at once. (If an account was banned for abuse, its row is kept so the ban stays.)
+- Keys given out by hand are not tied to any GitHub account.
+
+## Connecting an AI app by signing in
+
+- Apps such as Claude, ChatGPT or Cursor can connect by sending you through the same GitHub sign-in, then a Loqta page that names the app and asks you to allow it.
+- **What is kept**, per app you connect: one-way hashes of the app's access and refresh tokens and when they expire, under your numeric GitHub account id. A one-time code is kept for five minutes while the app collects its tokens. The app's name and address are not stored.
+- "Delete my key and my record" on the keys page also disconnects every app.
+
+## Searching on the home page
+
+- **What you type** in the search box at https://api.loqta.workers.dev/ is sent to one AI model to be read (Cloudflare Workers AI, or Groq or OpenRouter as backups) and is not saved. What the model makes of it (job titles and a place, nothing about you) is cached for a week under a one-way code made from the words, so the same search is quick next time.
+- **Your country**, as Cloudflare sees it from your connection, is used only when your search names no place, and is not saved.
+- **Your own AI key**, if you choose to add one: it stays in your browser. With each search it passes through the server to the provider you picked and is never saved or logged. "Forget it" removes it from your browser.
+- **Searches per minute** are counted per IP address for a minute to slow down abuse; the address is never stored.
+- The results are links to the job sites themselves. Loqta does not copy or keep job posts.
+
+## Page analytics
+
+The home page and the key pages may use Cloudflare Web Analytics to count visits and page load times. It sets no cookies and does not follow you across sites. Only the project owner sees the totals, in Cloudflare's dashboard. Calls from your AI app to the server are not part of it.
 
 ## What the server never receives
 
@@ -19,10 +47,13 @@ Short version: the Loqta server keeps nothing about you. Your profile stays with
 - **No request logs.** Logging is off; if it is ever turned on to follow errors, only the type of error is recorded, never what you sent.
 - **A daily request count per key**: today's date and a number, stored under a short code made from your key's hash. It enforces the daily limit, and it cannot be turned back into your key.
 - Only hashes of API keys, never the keys themselves.
+- **For keys from GitHub sign-in**: the row described above (GitHub account id, key hash, status, issue date). Daily counts for these keys, and for connected apps, are kept under a short code made from the account id.
+- **For connected apps**: token hashes and expiry dates, as described above.
 
 ## Others involved
 
-- **Cloudflare** runs the server and sees visitors' IP addresses as part of running it, under its own privacy policy.
+- **Cloudflare** runs the server and sees visitors' IP addresses as part of running it, under its own privacy policy. To slow down abuse, the sign-in pages count attempts per IP address for a minute; Loqta never stores the address.
+- **GitHub** handles the sign-in under its own privacy policy. You can remove Loqta from your authorized apps in GitHub's settings at any time.
 - **Your AI assistant** (for example Claude) keeps your profile and history, under that assistant's own privacy terms.
 - **GitHub issues are public.** If you report a problem, leave out personal details; the skill tells your AI to remove them before you post.
 

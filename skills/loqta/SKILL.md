@@ -9,13 +9,13 @@ Loqta (لُقطة, "a great find") is an MCP server. It plans the search, turns 
 
 ## Before the first run
 
-1. Build the user's profile with them. Call `check_profile` with what you have; it returns what is missing and the exact questions to ask. Ask them, then call it again until it says the profile is ready.
+1. Build the user's profile with them. Call `check_profile` with what you have; it returns what is missing and the exact questions to ask. Ask them, then call it again until it says the profile is ready. Countries can be codes or names ("EG", "Egypt", "مصر"). Leave each skill's level out unless the user told you how they used it; never guess it.
 2. Keep the profile yourself (memory or a project file) and send it with every call that takes one. Keep its `version` field as the server returned it. The server stores nothing.
 3. Never put the user's email address or phone number in the profile. Drafts come back with placeholders such as `{{email}}` and `{{phone}}`; fill them in yourself, on the user's side.
 
 ## Each run
 
-1. **Plan.** Call `build_search_plan` with the profile and the run mode. Follow its steps in order. For each source it gives the time window, the searches with ready links, what to read on each result, the pacing and when to stop. Run every search it lists; do not shorten the list.
+1. **Plan.** Call `build_search_plan` with the profile and the run mode. Follow its steps in order. For each source it gives the time window, the searches with ready links, what to read on each result, the pacing and when to stop. Run every search it lists; do not shorten the list. Loqta does not open job sites itself. If you cannot open web pages, show the user the plan's `quick_links` (LinkedIn Jobs, Wuzzuf, Indeed) and say those sites were not read; do not swap in a general web search and present it as the same thing.
 2. **Source tips.** Call `get_source_guide` the first time you use a source in a session, and again when a page looks wrong or blocked.
 3. **Read.** Open each result and read it in full, including "see more" text and the apply route. Pass the text to `extract_job_signals` (it takes no profile). Several roles in one post come back as several records.
 4. **Dedupe.** Call `dedupe_jobs` with the records and the fingerprints you saved from earlier runs. Save the new fingerprints it returns with the user's history.
@@ -60,4 +60,4 @@ When the user says a result looks wrong (a job skipped that should not be, a wro
 
 ## Connecting
 
-The server address and an API key come from whoever gave you access. Add the server to your MCP client as a remote (Streamable HTTP) server, with the key in the `Authorization: Bearer <key>` header. Never put the key in a tool argument or a chat message.
+The server address is https://api.loqta.workers.dev/mcp. Most apps connect by adding that address and letting the user sign in with GitHub and press Allow; no key is needed. For apps without sign-in, the user gets a key at https://api.loqta.workers.dev/keys. It is a remote (Streamable HTTP) MCP server. A key goes only in the `Authorization: Bearer <key>` header. Never put the key in a tool argument or a chat message.
