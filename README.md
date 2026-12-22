@@ -1,14 +1,14 @@
 # Loqta (لُقطة)
 
-In Egypt a *loqta* is a great find you shouldn't miss. Loqta is a job search helper for AI assistants: an MCP server that plans a daily job search, reads postings, decides which jobs to apply to, surface or skip (and says why), and drafts applications. Your own AI does the browsing and talking, and nothing is sent or submitted without you.
+In Egypt a *loqta* is a great find you shouldn't miss. Loqta is a job search helper for AI assistants: an MCP server that finds open jobs, plans a daily search of the big job sites, reads postings, decides which jobs to apply to, surface or skip (and says why), and drafts applications. Your own AI does the browsing and talking, and nothing is sent or submitted without you.
 
 This repository holds only the thin client skill that tells your AI how to use the server. The server itself is private.
 
 ## How it works
 
 - **Your AI** builds your profile with you, opens job sites, reads postings, and shows you everything before it is sent.
-- **The Loqta server** returns the search plan with ready links, structured job records, a decision with a reason for each job, a scam risk check, application drafts and form answers.
-- **The server never browses, sends or submits anything**, and never logs in anywhere for you.
+- **The Loqta server** finds open jobs on company career pages, Jooble and Adzuna and scores them for your profile. For LinkedIn, Wuzzuf, Indeed and other sites it returns the search plan with ready links, structured job records, a decision with a reason for each job, a scam risk check, application drafts and form answers.
+- **The server never sends or submits anything**, and never logs in anywhere for you.
 
 Any role works: 24 built-in role families, plus "other" for any field you describe.
 
