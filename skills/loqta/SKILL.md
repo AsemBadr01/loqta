@@ -1,11 +1,11 @@
 ---
 name: loqta
-description: Run a daily job search with the Loqta MCP server. Use it when the user asks to find jobs, run their job search, check new postings, apply to jobs, or answer an application form. Loqta plans the search, reads and scores postings, and drafts applications; you browse, talk to the user and act in their own accounts.
+description: Run a daily job search with the Loqta MCP server. Use it when the user asks to find jobs, run their job search, check new postings, apply to jobs, or answer an application form. Loqta finds and scores jobs, plans searches of other sites, reads postings, and drafts applications; you browse, talk to the user and act in their own accounts.
 ---
 
 # Loqta job search
 
-Loqta (لُقطة, "a great find") is an MCP server. It plans the search, turns what you read into job records, decides what to do with each job, and drafts applications. It never browses, sends or submits anything. You do the browsing and talking, and every action in the user's accounts is yours, with the user's approval.
+Loqta (لُقطة, "a great find") is an MCP server. It finds open jobs from company career pages and job APIs, plans searches of the other job sites, turns what you read there into job records, decides what to do with each job, and drafts applications. It never sends or submits anything. You do the browsing and talking, and every action in the user's accounts is yours, with the user's approval.
 
 ## Before the first run
 
@@ -15,7 +15,11 @@ Loqta (لُقطة, "a great find") is an MCP server. It plans the search, turns 
 
 ## Each run
 
-1. **Plan.** Call `build_search_plan` with the profile and the run mode. Follow its steps in order. For each source it gives the time window, the searches with ready links, what to read on each result, the pacing and when to stop. Run every search it lists; do not shorten the list. Loqta does not open job sites itself. If you cannot open web pages, show the user the plan's `quick_links` (LinkedIn Jobs, Wuzzuf, Indeed) and say those sites were not read; do not swap in a general web search and present it as the same thing.
+Start with `find_jobs`: send the profile and the fingerprints you saved, and it returns open jobs that are already read, deduped and scored. Show them with their link, decision, reason and anything to check first. Save its fingerprints with the user's history. Tell the user which sources `coverage` says were searched. It does not read LinkedIn, Wuzzuf or Indeed; its `not_searched` links are for those.
+
+If you can open web pages, go on with the steps below for the sites it does not read. If you cannot, show the user the `not_searched` links and skip to step 6.
+
+1. **Plan.** Call `build_search_plan` with the profile and the run mode. Follow its steps in order. For each source it gives the time window, the searches with ready links, what to read on each result, the pacing and when to stop. Run every search it lists; do not shorten the list. Do not swap in a general web search and present it as the same thing.
 2. **Source tips.** Call `get_source_guide` the first time you use a source in a session, and again when a page looks wrong or blocked.
 3. **Read.** Open each result and read it in full, including "see more" text and the apply route. Pass the text to `extract_job_signals` (it takes no profile), with the posted time the page shows (`posted_text`) and the current time (`now`). Several roles in one post come back as several records.
 4. **Dedupe.** Call `dedupe_jobs` with the records and the fingerprints you saved from earlier runs. Save the new fingerprints it returns with the user's history.
