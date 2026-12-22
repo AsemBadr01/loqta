@@ -23,7 +23,7 @@ Loqta (لُقطة, "a great find") is an MCP server. It plans the search, turns 
 6. **Apply.** For jobs marked apply:
    - Call `draft_application` for the email, cover letter or message. Rewrite it in your own words if you like, but keep every fact as given and add no skills or experience the user did not state. Follow its `send_advice`.
    - For forms, call `answer_form_field` one question at a time. When it says the user must answer, ask the user. Never accept a value the form filled in by itself.
-7. **Report.** Call `summarize_run` with the run's results and show the report to the user, including every source you could not read.
+7. **Report.** Call `summarize_run` with the run's results and show the report to the user, including every source you could not read. Give each source a status: `read`, `partly_read`, `blocked`, `not_read`, or `skipped` when you left it out on purpose (not in this run, or turned off).
 
 ## Safety rules
 
