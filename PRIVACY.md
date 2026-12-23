@@ -35,8 +35,16 @@ Short version: the Loqta server keeps nothing about your job search. Your profil
 - **What you type** in the search box at https://api.loqta.workers.dev/ is sent to one AI model to be read (Cloudflare Workers AI, or Groq or OpenRouter as backups) and is not saved. What the model makes of it (job titles and a place, nothing about you) is cached for a week under a one-way code made from the words, so the same search is quick next time.
 - **Your country**, as Cloudflare sees it from your connection, is used only when your search names no place, and is not saved.
 - **Your own AI key**, if you choose to add one: it stays in your browser. With each search it passes through the server to the provider you picked and is never saved or logged. "Forget it" removes it from your browser.
-- **Searches per minute** are counted per IP address for a minute to slow down abuse; the address is never stored.
+- **Searches per minute** are counted per IP address for a minute to slow down abuse; the address is never stored. Loqta never passes it on. Your browser shows it to Careerjet only if you press the button described below.
 - The results are links to the job sites themselves.
+
+## Searching Careerjet too (only if you press the button)
+
+- For searches in Egypt and the Gulf, the results page has a "Search Careerjet too" button. Pressing it opens Careerjet's own jobs box on the page. Your browser loads the box straight from Careerjet, not through Loqta.
+- **What Careerjet gets**: your **IP address**, your **browser details** (what your browser tells every site it opens), Loqta's address, and the job title and place you searched for.
+- **Cookies**: Careerjet may use cookies, and its policy also allows cookies from analytics and advertising companies. Careerjet handles all this under [its own privacy policy](https://www.careerjet.com.eg/privacy-policy).
+- Nothing is sent to Careerjet unless you press the button. Each press covers one search, and Loqta does not record it.
+- Your AI app's calls to Loqta never go to Careerjet. Your AI may give you a link to Loqta's search page, where the same button applies.
 
 ## Page analytics
 
@@ -59,6 +67,7 @@ The home page and the key pages may use Cloudflare Web Analytics to count visits
 ## Others involved
 
 - **Cloudflare** runs the server and sees visitors' IP addresses as part of running it, under its own privacy policy. To slow down abuse, the sign-in pages count attempts per IP address for a minute; Loqta never stores the address.
+- **Careerjet** shows its jobs box, only if you press "Search Careerjet too", as described above.
 - **GitHub** handles the sign-in under its own privacy policy. You can remove Loqta from your authorized apps in GitHub's settings at any time.
 - **Your AI assistant** (for example Claude) keeps your profile and history, under that assistant's own privacy terms.
 - **GitHub issues are public.** If you report a problem, leave out personal details; the skill tells your AI to remove them before you post.
