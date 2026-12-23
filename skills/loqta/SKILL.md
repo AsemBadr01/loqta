@@ -10,24 +10,35 @@ Loqta (لُقطة, "a great find") is an MCP server. It finds open jobs from com
 ## Before the first run
 
 1. Build the user's profile with them. Call `check_profile` with what you have; it returns what is missing and the exact questions to ask. Ask them, then call it again until it says the profile is ready. Countries can be codes or names ("EG", "Egypt", "مصر"). Leave each skill's level out unless the user told you how they used it; never guess it.
-2. Keep the profile yourself (memory or a project file) and send it with every call that takes one. Keep its `version` field as the server returned it. The server stores nothing.
+2. Keep the profile yourself (memory or a project file) and send it with every call that takes one. Keep the user's job history (fingerprints) and follow-up list the same way. Keep its `version` field as the server returned it. The server stores nothing.
 3. Never put the user's email address or phone number in the profile. Drafts come back with placeholders such as `{{email}}` and `{{phone}}`; fill them in yourself, on the user's side.
 
 ## Each run
 
-Start with `find_jobs`: send the profile and the fingerprints you saved, and it returns open jobs that are already read, deduped and scored. Show them with their link, decision, reason and anything to check first. Save its fingerprints with the user's history. Tell the user which sources `coverage` says were searched. It does not read LinkedIn, Wuzzuf or Indeed; its `not_searched` links are for those.
+If the user has a saved follow-up list, open with `check_follow_ups`: send the list and what changed since last time, show what is due, and save the list it returns.
+
+Then call `find_jobs`: send the profile and the fingerprints you saved, and it returns open jobs that are already read, deduped and scored. Show them with their link, decision, reason and anything to check first. Save its fingerprints with the user's history. After the new jobs, mention the ones in `seen_before`: the user saw them earlier and they are still open. Tell the user which sources `coverage` says were searched. It does not read LinkedIn, Wuzzuf or Indeed; its `not_searched` links are for those.
 
 If you can open web pages, go on with the steps below for the sites it does not read. If you cannot, show the user the `not_searched` links and skip to step 6.
 
 1. **Plan.** Call `build_search_plan` with the profile and the run mode. Follow its steps in order. For each source it gives the time window, the searches with ready links, what to read on each result, the pacing and when to stop. Run every search it lists; do not shorten the list. Do not swap in a general web search and present it as the same thing.
 2. **Source tips.** Call `get_source_guide` the first time you use a source in a session, and again when a page looks wrong or blocked.
 3. **Read.** Open each result and read it in full, including "see more" text and the apply route. Pass the text to `extract_job_signals` (it takes no profile), with the posted time the page shows (`posted_text`) and the current time (`now`). Several roles in one post come back as several records.
-4. **Dedupe.** Call `dedupe_jobs` with the records and the fingerprints you saved from earlier runs. Save the new fingerprints it returns with the user's history.
+4. **Dedupe.** Call `dedupe_jobs` with the records and the fingerprints you saved from earlier runs. Save the new fingerprints it returns with the user's history. Show reposts too, each with its `note`.
 5. **Score.** Call `score_jobs` with the new records and the profile. Show each decision with its reason, the fit score, the missing skills, when it was posted, the salary line, the employer note, the scam risk and anything it says to check first. Pass `language: "ar"` here and to `draft_application` and `summarize_run` only when the user wants Arabic; the search plan is in English only. Never hide a job the server surfaced.
 6. **Apply.** For jobs marked apply:
    - Call `draft_application` for the email, cover letter or message. Rewrite it in your own words if you like, but keep every fact as given and add no skills or experience the user did not state. Follow its `send_advice`.
    - For forms, call `answer_form_field` one question at a time. When it says the user must answer, ask the user. Never accept a value the form filled in by itself.
-7. **Report.** Call `summarize_run` with the run's results and show the report to the user, including every source you could not read. Give each source a status: `read`, `partly_read`, `blocked`, `not_read`, or `skipped` when you left it out on purpose (not in this run, or turned off).
+7. **Report.** Call `summarize_run` with the run's results and show the report to the user, including every source you could not read. Add its `new_follow_ups` to the end of the saved follow-up list. Give each source a status: `read`, `partly_read`, `blocked`, `not_read`, or `skipped` when you left it out on purpose (not in this run, or turned off).
+
+## Hiding a job
+
+- Hide a job only when the user asks not to see it again: set the `status` of its saved fingerprint to `hidden` (its `job_id` says which one). When they apply, set it to `applied`. Never hide a job on your own.
+- If the same job is posted again, Loqta returns it as a repost with a note. Show it, and hide it only if the user asks again.
+
+## Quick check
+
+When the user wants to hear about new jobs during the day and your app can run on a schedule, call `build_search_plan` with mode `quick`, `last_run_at`, and `turn` set to the `next_turn` of the last quick plan. Follow its steps and limits. When nothing is new, stop without a message. It does not replace the daily run. If the user asks how often to run it, compare `max_requests` with their daily limit.
 
 ## Safety rules
 

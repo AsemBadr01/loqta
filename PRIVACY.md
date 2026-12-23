@@ -6,6 +6,7 @@ Short version: the Loqta server keeps nothing about your job search. Your profil
 
 - **Your job search profile**, sent by your AI with each call that needs it: target roles, skills, years of experience, countries, education, languages and similar settings. It is used to answer that one call and is not saved.
 - **Job text your AI read**, such as a job page or a post, sent to be turned into job records. It is not saved.
+- **Your job history and follow-up list**, if your AI keeps them for you: codes for the jobs you saw, applied to or hid, and what you are waiting for. They are sent with the calls that need them, used to answer that one call, and are not saved.
 - **Your API key**, in the request header, to check you have access.
 
 ## Finding jobs for you
