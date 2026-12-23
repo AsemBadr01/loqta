@@ -12,7 +12,7 @@ Short version: the Loqta server keeps nothing about your job search. Your profil
 
 - When your AI calls `find_jobs`, your profile is used to pick and score jobs for that one call, and is not saved.
 - Jooble and Adzuna (job search services) are sent only a job title you are looking for and a country. Nothing about you is sent.
-- **What is kept**: public job postings from company career pages (title, company, place, link, date, skills and similar, without contact details), replaced at each refresh. Answers from Jooble and Adzuna are kept for three hours under a one-way code made from the job title and country. None of it says who searched.
+- **What is kept**: public job postings from company career pages (title, company, place, link, date, skills and similar, without contact details), replaced at each refresh. Answers from Jooble and Adzuna are kept for three hours under a one-way code made from the job title, the place and filters such as remote or how recent the posts are. Searches on the home page share these saved answers. None of it says who searched.
 
 ## Getting a key with GitHub
 
