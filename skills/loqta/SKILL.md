@@ -1,6 +1,6 @@
 ---
 name: loqta
-description: Run a daily job search with the Loqta MCP server. Use it when the user asks to find jobs, run their job search, check new postings, apply to jobs, or answer an application form. Loqta finds and scores jobs, plans searches of other sites, reads postings, and drafts applications; you browse, talk to the user and act in their own accounts.
+description: Run a daily job search with the Loqta MCP server. Use it when the user asks to find jobs, run their job search, check new postings, apply to jobs, answer an application form, check whether their CV fits one job, or plan what to learn for it. Loqta finds and scores jobs, plans searches of other sites, reads postings, and drafts applications; you browse, talk to the user and act in their own accounts.
 ---
 
 # Loqta job search
@@ -30,6 +30,17 @@ If you can open web pages, go on with the steps below for the sites it does not 
    - Call `draft_application` for the email, cover letter or message. Rewrite it in your own words if you like, but keep every fact as given and add no skills or experience the user did not state. Follow its `send_advice`.
    - For forms, call `answer_form_field` one question at a time. When it says the user must answer, ask the user. Never accept a value the form filled in by itself.
 7. **Report.** Call `summarize_run` with the run's results and show the report to the user, including every source you could not read. Add its `new_follow_ups` to the end of the saved follow-up list. Give each source a status: `read`, `partly_read`, `blocked`, `not_read`, or `skipped` when you left it out on purpose (not in this run, or turned off).
+
+## Is this job right for me?
+
+When the user gives you their CV and one job post, call `check_one_job` (the career guide Daleel, دليل, inside Loqta).
+
+- Send both texts exactly as the user gave them. Never add to the CV, tidy it, or write into it what the user told you in chat: their word goes in `person_has`.
+- For every skill, degree, job and requirement you read, copy its exact line as the quote. A claim whose quote is not in the text comes back in `left_out`: tell the user it was not counted.
+- Give the counts, scores and "what if" results as they came back, with the CV line and the post line behind them. Ask the user about anything in `ask_the_person`.
+- Loqta's decision says whether the job is worth applying to. It is not a chance of being hired.
+- For "what if I learned this?", use `what_if`. For a study plan, call `plan_learning` with the missing skills and show its sources with their links.
+- Never suggest writing a skill in the CV that the user does not have.
 
 ## Hiding a job
 

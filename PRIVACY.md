@@ -6,6 +6,7 @@ Short version: the Loqta server keeps nothing about your job search. Your profil
 
 - **Your job search profile**, sent by your AI with each call that needs it: target roles, skills, years of experience, countries, education, languages and similar settings. It is used to answer that one call and is not saved.
 - **Job text your AI read**, such as a job page or a post, sent to be turned into job records. It is not saved.
+- **Your CV, only when you ask your AI to check one job for you** (`check_one_job`): the text of the CV and of the job post, with what your AI read in them. The server takes out email addresses, phone numbers and links first, compares the two for that one call, and saves nothing. No AI model of Loqta's reads your CV.
 - **Your job history and follow-up list**, if your AI keeps them for you: codes for the jobs you saw, applied to or hid, and what you are waiting for. They are sent with the calls that need them, used to answer that one call, and are not saved.
 - **Your API key**, in the request header, to check you have access.
 
@@ -51,14 +52,14 @@ Short version: the Loqta server keeps nothing about your job search. Your profil
 
 The home page and the key pages may use Cloudflare Web Analytics to count visits and page load times. It sets no cookies and does not follow you across sites. Only the project owner sees the totals, in Cloudflare's dashboard. Calls from your AI app to the server are not part of it.
 
-## What the server never receives
+## What the server never asks for
 
-- Your email address or phone number. The profile has no field for them. Drafts come back with placeholders such as `{{email}}`, and your AI fills them in on your side.
+- Your email address or phone number in your profile: it has no field for them. A CV you ask to have checked may hold them; the server removes them before the check and never sends them back. Drafts come back with placeholders such as `{{email}}`, and your AI fills them in on your side.
 - Your passwords or logins to any site. The server never logs in anywhere.
 
 ## What the server keeps
 
-- **No profiles, drafts or answers, and none of the job text your AI sends.** The only job postings kept are the public ones described above.
+- **No CVs, profiles, drafts or answers, and none of the job text your AI sends.** The only job postings kept are the public ones described above.
 - **No request logs.** Logging is off; if it is ever turned on to follow errors, only the type of error is recorded, never what you sent.
 - **A daily request count per key**: today's date and a number, stored under a short code made from your key's hash. It enforces the daily limit, and it cannot be turned back into your key.
 - Only hashes of API keys, never the keys themselves.
