@@ -8,6 +8,7 @@ This repository holds only the thin client skill that tells your AI how to use t
 
 - **Your AI** builds your profile with you, opens job sites, reads postings, and shows you everything before it is sent.
 - **The Loqta server** finds open jobs on company career pages, Jooble and Adzuna and scores them for your profile. For LinkedIn, Wuzzuf, Indeed and other sites it returns the search plan with ready links, structured job records, a decision with a reason for each job, a scam risk check, application drafts and form answers.
+- **Daleel, the career guide, is built in.** Give your AI your CV and one job post and ask "am I ready for this job?". It shows which requirements your CV proves, with the line behind each one, what changes if you learn a missing skill, and a learning plan with free sources.
 - **The server never sends or submits anything**, and never logs in anywhere for you.
 
 Any role works: 24 built-in role families, plus "other" for any field you describe.
@@ -17,6 +18,7 @@ Any role works: 24 built-in role families, plus "other" for any field you descri
 - The server stores nothing about your job search. Your profile stays with your AI and is sent with each call.
 - If you sign in with GitHub (for a key or to connect an app), the server keeps only your numeric GitHub account id and hashes of your key and app tokens (never your email, name or username). You can delete all of it yourself.
 - The profile has no email or phone field. Drafts come back with placeholders that your AI fills in on your side.
+- When you ask for a check of one job, your CV's text passes through the server. Contact details are taken out first, and nothing is saved.
 - Request bodies are never logged.
 
 The full note is in [PRIVACY.md](PRIVACY.md).
