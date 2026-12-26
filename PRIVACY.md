@@ -1,14 +1,22 @@
 # Loqta privacy note
 
-Short version: the Loqta server keeps nothing about your job search. Your profile stays with your own AI. If you get your key by signing in with GitHub, the server keeps your numeric GitHub account id next to a one-way hash of your key, and nothing else about you.
+Short version: the Loqta server keeps nothing about your job search, with one exception you choose yourself: a CV behind a chat code is deleted within 15 minutes. Your profile stays with your own AI. If you get your key by signing in with GitHub, the server keeps your numeric GitHub account id next to a one-way hash of your key, and nothing else about you.
 
 ## What passes through the server
 
 - **Your job search profile**, sent by your AI with each call that needs it: target roles, skills, years of experience, countries, education, languages and similar settings. It is used to answer that one call and is not saved.
 - **Job text your AI read**, such as a job page or a post, sent to be turned into job records. It is not saved.
-- **Your CV, only when you ask your AI to check one job for you** (`check_one_job`): the text of the CV and of the job post, with what your AI read in them. The server takes out email addresses, phone numbers and links first, compares the two for that one call, and saves nothing. No AI model of Loqta's reads your CV.
+- **Your CV, only when you ask your AI to check one job for you** (`check_one_job`): the CV and the text of the job post, with what your AI read in them. The CV comes as text or, in apps that hand over files such as ChatGPT, as the file you attached, which the server downloads from that app's storage and reads in memory. The server takes out email addresses, phone numbers and links first, compares the two for that one call, and saves nothing. No AI model of Loqta's reads your CV.
+- **What you confirmed about yourself**, if you ask for that check without a CV: a short list your AI shows you first. It is used for that one call and is not saved.
 - **Your job history and follow-up list**, if your AI keeps them for you: codes for the jobs you saw, applied to or hid, and what you are waiting for. They are sent with the calls that need them, used to answer that one call, and are not saved.
 - **Your API key**, in the request header, to check you have access.
+
+## A code for your CV (only if you ask for one)
+
+- On Daleel's website you can get a code to use in any chat, so the check uses the CV you gave and not a copy from the chat.
+- **What is kept**: the text of your CV without email addresses, phone numbers and links, encrypted with a key made from your code. The code itself is not kept.
+- **For how long**: it is deleted automatically within 15 minutes. "Delete now" removes it earlier; the code may still work for about a minute after that.
+- Anyone who has the code can read that text until then, so keep the code to yourself.
 
 ## Finding jobs for you
 
@@ -59,7 +67,8 @@ The home page and the key pages may use Cloudflare Web Analytics to count visits
 
 ## What the server keeps
 
-- **No CVs, profiles, drafts or answers, and none of the job text your AI sends.** The only job postings kept are the public ones described above.
+- **No profiles, drafts or answers, and none of the job text your AI sends.** The only job postings kept are the public ones described above.
+- **No CVs**, except the encrypted copy behind a code you asked for, for up to 15 minutes.
 - **No request logs.** Logging is off; if it is ever turned on to follow errors, only the type of error is recorded, never what you sent.
 - **A daily request count per key**: today's date and a number, stored under a short code made from your key's hash. It enforces the daily limit, and it cannot be turned back into your key.
 - Only hashes of API keys, never the keys themselves.
