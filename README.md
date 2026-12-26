@@ -18,7 +18,7 @@ Any role works: 24 built-in role families, plus "other" for any field you descri
 - The server stores nothing about your job search. Your profile stays with your AI and is sent with each call.
 - If you sign in with GitHub (for a key or to connect an app), the server keeps only your numeric GitHub account id and hashes of your key and app tokens (never your email, name or username). You can delete all of it yourself.
 - The profile has no email or phone field. Drafts come back with placeholders that your AI fills in on your side.
-- When you ask for a check of one job, your CV's text passes through the server. Contact details are taken out first, and nothing is saved.
+- When you ask for a check of one job, your CV passes through the server. Contact details are taken out first, and nothing is saved. Only if you ask Daleel's website for a chat code is an encrypted copy kept, and it is deleted within 15 minutes.
 - Request bodies are never logged.
 
 The full note is in [PRIVACY.md](PRIVACY.md).
