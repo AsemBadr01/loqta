@@ -48,6 +48,12 @@ Short version: the Loqta server keeps nothing about your job search, with one ex
 - **Searches per minute** are counted per IP address for a minute to slow down abuse; the address is never stored. Loqta never passes it on. Your browser shows it to Careerjet only if you press the button described below.
 - The results are links to the job sites themselves.
 
+## Checking a job on Daleel's page
+
+- **What you send**: your CV and the job post, when you press "Check this job". Email addresses, phone numbers, links and labelled address lines are taken out first. The texts are then read by an AI model at Groq, and your skills, years and country are used to ask Loqta for its score.
+- **Where it stays**: your CV, without those contact details, and your last results stay in your browser tab until you close it. This way a refresh or a second job doesn't need your CV to be read again. They are not saved on our server. "Check another CV" clears them right away, which is a good idea on a shared computer, because some browsers can reopen a closed tab.
+- **One exception, only if you ask for it**: "Get my CV code" keeps the CV text on Loqta's server, encrypted and without those contact details, so you can check it inside your AI assistant. It is deleted within 15 minutes, or earlier with "Delete my CV now".
+
 ## Searching Careerjet too (only if you press the button)
 
 - For searches in Egypt and the Gulf, the results page has a "Search Careerjet too" button. Pressing it opens Careerjet's own jobs box on the page. Your browser loads the box straight from Careerjet, not through Loqta.
