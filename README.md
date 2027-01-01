@@ -21,7 +21,7 @@ Any role works: 24 built-in role families, plus "other" for any field you descri
 - When you ask for a check of one job, your CV passes through the server. Contact details are taken out first, and nothing is saved. Only if you ask Daleel's website for a chat code is an encrypted copy kept, and it is deleted within 15 minutes.
 - Request bodies are never logged.
 
-The full note is in [PRIVACY.md](PRIVACY.md).
+The full note is in [PRIVACY.md](PRIVACY.md). To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Use it
 
