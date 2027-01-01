@@ -26,7 +26,7 @@ Short version: the Loqta server keeps nothing about your job search, with one ex
 
 ## Getting a key with GitHub
 
-- At `https://api.loqta.workers.dev/keys` you can sign in with GitHub to get your own key.
+- At `https://daleel.loqta.workers.dev/keys` you can sign in with GitHub to get your own key.
 - Loqta asks GitHub for **no permissions**. GitHub gives it your public account id and the date your account was made. Loqta uses the date only to turn away accounts younger than 30 days, then throws it away, and it revokes GitHub's access token straight away.
 - Loqta never reads or keeps your email address, name or GitHub username.
 - **What is kept**, in one row per GitHub account: your numeric GitHub account id, a one-way hash of your key, whether the key is active, and the date it was issued. The id can be matched to your public GitHub profile, so it counts as personal data.
@@ -42,7 +42,7 @@ Short version: the Loqta server keeps nothing about your job search, with one ex
 
 ## Searching on the home page
 
-- **What you type** in the search box at https://api.loqta.workers.dev/ is sent to one AI model to be read (Cloudflare Workers AI, or Groq or OpenRouter as backups) and is not saved. What the model makes of it (job titles and a place, nothing about you) is cached for a week under a one-way code made from the words, so the same search is quick next time.
+- **What you type** in the search box at https://daleel.loqta.workers.dev/?lang=en is sent to one AI model to be read (Cloudflare Workers AI, or Groq or OpenRouter as backups) and is not saved. What the model makes of it (job titles and a place, nothing about you) is cached for a week under a one-way code made from the words, so the same search is quick next time.
 - **Your country**, as Cloudflare sees it from your connection, is used only when your search names no place, and is not saved.
 - **Your own AI key**, if you choose to add one: it stays in your browser. With each search it passes through the server to the provider you picked and is never saved or logged. "Forget it" removes it from your browser.
 - **Searches per minute** are counted per IP address for a minute to slow down abuse; the address is never stored. Loqta never passes it on. Your browser shows it to Careerjet only if you press the button described below.
