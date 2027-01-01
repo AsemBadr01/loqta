@@ -25,7 +25,7 @@ The full note is in [PRIVACY.md](PRIVACY.md).
 
 ## Use it
 
-**Just search:** open https://api.loqta.workers.dev/, type a role and a place (for example "backend jobs in Cairo"), and open the ready searches. Free, no sign-in.
+**Just search:** open https://daleel.loqta.workers.dev/?lang=en, type a role and a place (for example "backend jobs in Cairo"), and open the ready searches. Free, no sign-in.
 
 **Connect your AI:**
 
@@ -40,7 +40,7 @@ The server address is **`https://api.loqta.workers.dev/mcp`**.
    | Claude Code | `claude mcp add --transport http loqta https://api.loqta.workers.dev/mcp`, then `/mcp` to sign in |
    | Cursor, VS Code (Copilot), Windsurf, Zed, Cline, Gemini CLI, Codex, LM Studio, Goose | Add a remote (HTTP) MCP server with the address; the app opens the sign-in |
    | Gemini app, Le Chat, Perplexity, Grok | Add a custom connector or app by URL, where your plan allows it |
-   | Apps without sign-in (JetBrains, Continue, scripts) | Get a key at https://api.loqta.workers.dev/keys and send it as `Authorization: Bearer <key>` |
+   | Apps without sign-in (JetBrains, Continue, scripts) | Get a key at https://daleel.loqta.workers.dev/keys and send it as `Authorization: Bearer <key>` |
    | Apps that only run local servers | `npx mcp-remote https://api.loqta.workers.dev/mcp` |
 
    Each GitHub account gets one budget of requests a day, shared by its key and its connected apps. Lost a key? Sign in again at the keys page to replace it.
