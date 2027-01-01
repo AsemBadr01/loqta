@@ -37,8 +37,8 @@ Short version: the Loqta server keeps nothing about your job search, with one ex
 ## Connecting an AI app by signing in
 
 - Apps such as Claude, ChatGPT or Cursor can connect by sending you through the same GitHub sign-in, then a Loqta page that names the app and asks you to allow it.
-- **What is kept**, per app you connect: one-way hashes of the app's access and refresh tokens and when they expire, under your numeric GitHub account id. A one-time code is kept for five minutes while the app collects its tokens. The app's name and address are not stored.
-- "Delete my key and my record" on the keys page also disconnects every app.
+- **What is kept**, per app you connect: one-way hashes of the app's access and refresh tokens and when they expire, under your numeric GitHub account id. A one-time code is kept for five minutes while the app collects its tokens. The app's name, its web address and the day it last signed in are kept too, so you can tell your apps apart.
+- On the keys page you can see your connected apps and disconnect any of them. "Delete my key and my record" disconnects them all.
 
 ## Searching on the home page
 
@@ -53,6 +53,9 @@ Short version: the Loqta server keeps nothing about your job search, with one ex
 - **What you send**: your CV and the job post, when you press "Check this job". Email addresses, phone numbers, links and labelled address lines are taken out first. The texts are then read by an AI model at Groq, and the post, your skills, years of experience, career stage, country and city are sent to Loqta for its score.
 - **Where it stays**: your CV, without those contact details, and your last results stay in your browser tab until you close it. This way a refresh or a second job doesn't need your CV to be read again. They are not saved on our server. "Check another CV" clears them right away, which is a good idea on a shared computer, because some browsers can reopen a closed tab.
 - **One exception, only if you ask for it**: "Get my CV code" keeps the CV text on Loqta's server, encrypted and without those contact details, so you can check it inside your AI assistant. It is deleted within 15 minutes, or earlier with "Delete my CV now".
+
+- **A limit for each visitor**: checks use a small free AI limit that everyone shares, so each visitor gets a number of them a day. To count them, your IP address is turned into a code with a random text. The code, the count and the random text are deleted every day at midnight UTC, and the code can't be turned back into your address. The address itself is never stored, and is not passed on to Daleel.
+- **A check that you're a person**: the page may use Cloudflare Turnstile to keep bots out. Cloudflare then looks at your browser, under [its own privacy policy](https://www.cloudflare.com/privacypolicy/). One cookie remembers for 12 hours that you passed. It says nothing about you.
 
 ## Searching Careerjet too (only if you press the button)
 
@@ -79,7 +82,8 @@ The home page and the key pages may use Cloudflare Web Analytics to count visits
 - **A daily request count per key**: today's date and a number, stored under a short code made from your key's hash. It enforces the daily limit, and it cannot be turned back into your key.
 - Only hashes of API keys, never the keys themselves.
 - **For keys from GitHub sign-in**: the row described above (GitHub account id, key hash, status, issue date). Daily counts for these keys, and for connected apps, are kept under a short code made from the account id.
-- **For connected apps**: token hashes and expiry dates, as described above.
+- **For connected apps**: token hashes, expiry dates and the app's name and address, as described above.
+- **For visitors of Daleel's page**: a count under a code that changes every day, as described above.
 
 ## Others involved
 
